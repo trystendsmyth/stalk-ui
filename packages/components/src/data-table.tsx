@@ -1,9 +1,18 @@
 import {
+  createPaginatedRowModel,
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  metaHelper,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_alphanumericCaseSensitive,
+  sortFn_basic,
+  sortFn_datetime,
+  sortFn_text,
+  sortFn_textCaseSensitive,
+  tableFeatures,
+  useTable,
 } from '@tanstack/react-table'
 import { ChevronDown, ChevronsUpDown, ChevronUp } from 'lucide-react'
 import { useState } from 'react'
@@ -13,17 +22,39 @@ import { dataTable as dataTableRecipe } from 'styled-system/recipes'
 import { Button } from './button'
 import { Table } from './table'
 
-import type { ColumnDef, RowData, SortingState } from '@tanstack/react-table'
+import type { CellData, ColumnDef, RowData, SortingState } from '@tanstack/react-table'
 
-declare module '@tanstack/react-table' {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  interface ColumnMeta<TData extends RowData, TValue> {
-    /** Column width (any CSS width, e.g. "18%"). Declaring a width on any
-     * column switches the table to fixed layout sized to the container, so
-     * the columns hold a deliberate plan instead of browser auto-sizing. */
-    width?: string
-  }
+export interface DataTableColumnMeta {
+  /** Column width (any CSS width, e.g. "18%"). Declaring a width on any
+   * column switches the table to fixed layout sized to the container, so
+   * the columns hold a deliberate plan instead of browser auto-sizing. */
+  width?: string
 }
+
+/** TanStack Table features registered by `DataTable`. */
+export const dataTableFeatures = tableFeatures({
+  rowSortingFeature,
+  rowPaginationFeature,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  // Every built-in, so string `sortFn` names in column defs keep resolving.
+  sortFns: {
+    alphanumeric: sortFn_alphanumeric,
+    alphanumericCaseSensitive: sortFn_alphanumericCaseSensitive,
+    basic: sortFn_basic,
+    datetime: sortFn_datetime,
+    text: sortFn_text,
+    textCaseSensitive: sortFn_textCaseSensitive,
+  },
+  columnMeta: metaHelper<DataTableColumnMeta>(),
+})
+
+export type DataTableFeatures = typeof dataTableFeatures
+
+export type DataTableColumnDef<
+  TData extends RowData,
+  TValue extends CellData = CellData,
+> = ColumnDef<DataTableFeatures, TData, TValue>
 
 const styles = /* @__PURE__ */ dataTableRecipe()
 
@@ -31,8 +62,8 @@ const styles = /* @__PURE__ */ dataTableRecipe()
 // (applied on the header cells) divide it.
 const fixedLayoutClass = /* @__PURE__ */ css({ tableLayout: 'fixed', w: 'full' })
 
-export interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[]
+export interface DataTableProps<TData extends RowData> {
+  columns: DataTableColumnDef<TData>[]
   data: TData[]
   /** Message shown when there are no rows. */
   emptyMessage?: string
@@ -43,25 +74,24 @@ export interface DataTableProps<TData, TValue> {
   className?: string
 }
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
   emptyMessage = 'No results.',
   pageSize = 10,
   enablePagination = true,
   className,
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   const [sorting, setSorting] = useState<SortingState>([])
 
-  const table = useReactTable({
+  const table = useTable({
+    features: dataTableFeatures,
     columns,
     data,
     state: { sorting },
     onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    initialState: { pagination: { pageSize } },
-    ...(enablePagination ? { getPaginationRowModel: getPaginationRowModel() } : {}),
+    initialState: { pagination: { pageIndex: 0, pageSize } },
+    manualPagination: !enablePagination,
   })
 
   const rows = table.getRowModel().rows
@@ -114,8 +144,8 @@ export function DataTable<TData, TValue>({
             </Table.Row>
           ) : (
             rows.map((row) => (
-              <Table.Row key={row.id} data-state={row.getIsSelected() ? 'selected' : undefined}>
-                {row.getVisibleCells().map((cell) => (
+              <Table.Row key={row.id}>
+                {row.getAllCells().map((cell) => (
                   <Table.Cell key={cell.id}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </Table.Cell>
@@ -128,7 +158,7 @@ export function DataTable<TData, TValue>({
       {enablePagination && table.getPageCount() > 1 ? (
         <div className={styles.pagination}>
           <span className={styles.pageInfo}>
-            Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
+            Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
           </span>
           <Button
             size="sm"

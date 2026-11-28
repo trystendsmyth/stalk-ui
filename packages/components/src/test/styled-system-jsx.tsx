@@ -8,6 +8,7 @@ export const VisuallyHidden = ({ children, ...props }: HTMLAttributes<HTMLSpanEl
     {...props}
     style={{
       border: 0,
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- mirrors Panda's pattern
       clip: 'rect(0 0 0 0)',
       clipPath: 'inset(50%)',
       height: 1,

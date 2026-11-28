@@ -1,14 +1,18 @@
 import { spawn } from 'node:child_process'
+import { sep } from 'node:path'
 
 import { watch } from 'chokidar'
 
+// chokidar has no glob support; watch directories and filter by extension instead.
 const watchedPaths = [
-  'registry/**/*.ts',
-  'packages/components/src/**/*',
-  'packages/utils/src/**/*',
-  'registry/schema.ts',
+  'registry',
+  'packages/components/src',
+  'packages/utils/src',
   'scripts/build-registry.ts',
 ]
+
+const isIgnored = (path: string, stats?: { isFile: () => boolean }) =>
+  stats?.isFile() === true && path.startsWith(`registry${sep}`) && !path.endsWith('.ts')
 
 let timer: NodeJS.Timeout | undefined
 let running = false
@@ -57,6 +61,6 @@ const schedule = () => {
 
 await build()
 
-watch(watchedPaths, { ignoreInitial: true }).on('all', schedule)
+watch(watchedPaths, { ignoreInitial: true, ignored: isIgnored }).on('all', schedule)
 
 console.log(`Watching registry inputs:\n${watchedPaths.map((path) => `- ${path}`).join('\n')}`)

@@ -2,8 +2,8 @@ import { css } from 'styled-system/css'
 
 import { DataTableAdvanced } from './data-table-advanced'
 
+import type { DataTableAdvancedColumnDef } from './data-table-advanced'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import type { ColumnDef } from '@tanstack/react-table'
 
 interface Member {
   name: string
@@ -19,7 +19,7 @@ const members: Member[] = Array.from({ length: 14 }, (_, i) => ({
   commits: (i * 37) % 200,
 }))
 
-const columns: ColumnDef<Member>[] = [
+const columns: DataTableAdvancedColumnDef<Member>[] = [
   { accessorKey: 'name', header: 'Name' },
   { accessorKey: 'role', header: 'Role' },
   { accessorKey: 'team', header: 'Team' },
@@ -85,7 +85,7 @@ export const StickyHeaderAndPinnedColumn: Story = {
     enablePagination: false,
     stickyHeader: true,
     maxHeight: 220,
-    columnPinning: { left: ['name'] },
+    columnPinning: { start: ['name'] },
   },
 }
 
@@ -105,6 +105,6 @@ export const Virtualized: Story = {
     enableVirtualization: true,
     stickyHeader: true,
     maxHeight: 360,
-    columnPinning: { left: ['name'] },
+    columnPinning: { start: ['name'] },
   },
 }

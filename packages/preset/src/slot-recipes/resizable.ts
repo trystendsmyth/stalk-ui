@@ -12,6 +12,8 @@ export const resizable = {
       inlineSize: 'full',
       '&[data-panel-group-direction="vertical"]': { flexDirection: 'column' },
     },
+    // Selectors cover react-resizable-panels v4 (data-separator, aria-orientation)
+    // and v3 (data-resize-handle-state, data-panel-group-direction) installs.
     panel: {
       overflow: 'hidden',
     },
@@ -27,14 +29,16 @@ export const resizable = {
       transitionProperty: 'background-color',
       transitionDuration: 'fast',
       _hover: { bgColor: 'border.hover' },
-      '&[data-resize-handle-state="drag"]': { bgColor: 'accent.solid' },
+      '&[data-separator="active"], &[data-resize-handle-state="drag"]': {
+        bgColor: 'accent.solid',
+      },
       _focusVisible: {
         focusRingWidth: 'base',
         focusRingColor: 'accent.subtle',
         focusRingOffsetWidth: '1',
         focusRingOffsetColor: 'bg.default',
       },
-      '&[data-panel-group-direction="vertical"]': {
+      '&[aria-orientation="horizontal"], &[data-panel-group-direction="vertical"]': {
         blockSize: 'px',
         inlineSize: 'full',
       },
@@ -51,7 +55,9 @@ export const resizable = {
       bgColor: 'bg.default',
       color: 'fg.muted',
       '& > svg': { h: '10', w: '10' },
-      '[data-panel-group-direction="vertical"] &': { transform: 'rotate(90deg)' },
+      '[aria-orientation="horizontal"] &, [data-panel-group-direction="vertical"] &': {
+        transform: 'rotate(90deg)',
+      },
     },
   },
 } satisfies RecipeConfig

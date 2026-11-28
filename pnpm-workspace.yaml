@@ -3,88 +3,89 @@ packages:
   - 'apps/*'
 
 allowBuilds:
+  '@tanstack/react-table': false
   esbuild: true
   odiff-bin: true
   puppeteer: false
   sharp: true
 
 overrides:
-  # ajv pulls fast-uri transitively (via @modelcontextprotocol/sdk in the docs
-  # app); pin past the path-traversal / host-confusion advisories (GHSA-q3j6-
-  # qgpj-74h6, GHSA-v39h-62p7-jpjc). ajv's range already allows the patch.
-  '@babel/core@<=7.29.0': ^7.29.1
-  '@hono/node-server@<2.0.5': ^2.0.5
-  body-parser@>=2.0.0 <2.3.0: ^2.3.0
-  brace-expansion@>=3.0.0 <5.0.9: ^5.0.9
-  fast-uri: '>=3.1.2'
-  fast-uri@>=3.0.0 <3.1.3: ^3.1.3
-  fast-uri@>=3.0.0 <=3.1.3: ^3.1.4
-  fast-uri@>=3.0.0 <3.1.5: ^3.1.5
-  # hono <4.12.25 has a CORS-middleware advisory (reflects any Origin with
-  # credentials when `origin` defaults to wildcard) — GHSA-88fw-hqm2-52qc. Pulled
-  # transitively via @modelcontextprotocol/sdk / @hono/node-server (docs app + CLI
-  # MCP). The patch is within hono's 4.x range, so the parents stay satisfied.
-  hono: '>=4.12.25'
-  hono@>=4.0.0 <4.12.27: ^4.12.27
-  hono@>=4.11.8 <4.12.27: ^4.12.27
-  hono@>=4.3.3 <4.12.27: ^4.12.27
-  # ip-address <=10.3.0 decodes leading-zero octets as decimal while resolvers
-  # treat them as octal (SSRF / trust-boundary bypass advisory).
-  ip-address@<=10.3.0: ^10.3.1
-  # js-yaml 5.x flow-collection parsing DoS (GHSA-pm4m-ph32-ghv5), via
-  # fumadocs-core in the docs app. Scoped to 5.x so the 3.x/4.x majors used by
-  # dev tooling keep their own resolution.
-  js-yaml@>=5.0.0 <=5.2.1: ^5.2.2
-  # nanoid 3.x infinite-loop advisory; scoped below the patch so 4.x/5.x majors
-  # keep their own resolution.
-  nanoid@<3.3.18: ^3.3.18
-  next@>=16.0.0 <16.2.11: ^16.2.11
-  postcss@<8.5.10: ^8.5.10
-  postcss@<=8.5.11: ^8.5.12
-  postcss@<=8.5.17: ^8.5.18
-  sharp@<0.35.0: ^0.35.0
+  # Patched releases for vulnerable transitive deps pinned by lost-pixel, @pandacss/dev,
+  # @changesets/release-utils, and puppeteer's proxy-agent (get-uri's basic-ftp calls are unchanged in 6.x).
+  axios@<1.21.1: ^1.21.1
+  basic-ftp@<6.2.4: ^6.2.6
+  browserslist@<4.28.7: ^4.29.6
+  form-data@<4.0.6: ^4.0.6
+  minimatch@<3.1.5: ^3.1.5
+  picomatch@>=4.0.0 <4.0.4: ^4.0.7
+  postcss@<8.5.23: ^8.5.34
+  postcss-selector-parser@>=7.0.0 <7.1.6: ^7.2.1
+  trim@<0.0.3: 0.0.3
 
 catalog:
-  react: ^19.2.8
-  react-dom: ^19.2.8
-  '@types/react': ^19.2.18
-  '@types/react-dom': ^19.2.4
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  '@types/react': ^19.3.3
+  '@types/react-dom': ^19.3.0
   typescript: ^5.9.3
   '@pandacss/dev': 1.9.1
   '@pandacss/types': 1.9.1
-  lucide-react: ^1.14.0
-  vitest: ^4.1.10
-  '@testing-library/react': ^16.1.0
-  '@testing-library/user-event': ^14.5.0
-  '@testing-library/jest-dom': ^7.0.0
+  lucide-react: ^1.81.0
+  vite: ^8.4.0
+  vitest: ^5.1.2
+  '@vitest/browser': ^5.1.2
+  '@vitest/browser-playwright': ^5.1.2
+  '@vitest/coverage-v8': ^5.1.2
+  '@testing-library/react': ^16.3.3
+  '@testing-library/user-event': ^14.6.13
+  '@testing-library/jest-dom': ^8.0.0
   vitest-axe: ^0.1.0
-  storybook: ^10.5.4
+  storybook: ^10.6.9
+  '@storybook/addon-a11y': ^10.6.9
+  '@storybook/addon-docs': ^10.6.9
+  '@storybook/addon-vitest': ^10.6.9
+  '@storybook/react-vite': ^10.6.9
+  eslint-plugin-storybook: ^10.6.9
 
 minimumReleaseAgeExclude:
-  - '@next/env@16.2.7'
-  - '@next/swc-darwin-arm64@16.2.7'
-  - '@next/swc-darwin-x64@16.2.7'
-  - '@next/swc-linux-arm64-gnu@16.2.7'
-  - '@next/swc-linux-arm64-musl@16.2.7'
-  - '@next/swc-linux-x64-gnu@16.2.7'
-  - '@next/swc-linux-x64-musl@16.2.7'
-  - '@next/swc-win32-arm64-msvc@16.2.7'
-  - '@next/swc-win32-x64-msvc@16.2.7'
-  - next@16.2.7
-  - react-dom@19.2.7
-  - react@19.2.7
-  - postcss@8.5.10
-  - '@babel/core@7.29.1'
-  - brace-expansion@5.0.7
-  - body-parser@2.3.0
-  - hono@4.12.27
-  - '@hono/node-server@2.0.5'
-  - fast-uri@3.1.4
-  - sharp@0.35.0
-  - next@16.2.11
-  - fast-uri@3.1.3
-  - postcss@8.5.12
-  - brace-expansion@5.0.9
-  - fast-uri@3.1.5
-  - ip-address@10.3.1
-  - nanoid@3.3.18
+  - '@tiptap/core@3.35.1'
+  - '@tiptap/extension-blockquote@3.35.1'
+  - '@tiptap/extension-bold@3.35.1'
+  - '@tiptap/extension-bubble-menu@3.35.1'
+  - '@tiptap/extension-bullet-list@3.35.1'
+  - '@tiptap/extension-character-count@3.35.1'
+  - '@tiptap/extension-code-block@3.35.1'
+  - '@tiptap/extension-code@3.35.1'
+  - '@tiptap/extension-document@3.35.1'
+  - '@tiptap/extension-dropcursor@3.35.1'
+  - '@tiptap/extension-floating-menu@3.35.1'
+  - '@tiptap/extension-gapcursor@3.35.1'
+  - '@tiptap/extension-hard-break@3.35.1'
+  - '@tiptap/extension-heading@3.35.1'
+  - '@tiptap/extension-highlight@3.35.1'
+  - '@tiptap/extension-horizontal-rule@3.35.1'
+  - '@tiptap/extension-italic@3.35.1'
+  - '@tiptap/extension-link@3.35.1'
+  - '@tiptap/extension-list-item@3.35.1'
+  - '@tiptap/extension-list-keymap@3.35.1'
+  - '@tiptap/extension-list@3.35.1'
+  - '@tiptap/extension-ordered-list@3.35.1'
+  - '@tiptap/extension-paragraph@3.35.1'
+  - '@tiptap/extension-placeholder@3.35.1'
+  - '@tiptap/extension-strike@3.35.1'
+  - '@tiptap/extension-task-item@3.35.1'
+  - '@tiptap/extension-task-list@3.35.1'
+  - '@tiptap/extension-text-align@3.35.1'
+  - '@tiptap/extension-text-style@3.35.1'
+  - '@tiptap/extension-text@3.35.1'
+  - '@tiptap/extension-underline@3.35.1'
+  - '@tiptap/extensions@3.35.1'
+  - '@tiptap/pm@3.35.1'
+  - '@tiptap/react@3.35.1'
+  - '@tiptap/starter-kit@3.35.1'
+  - postcss@8.5.34
+  - react-resizable-panels@4.26.0
+
+permissions:
+  '@tanstack/react-table':
+    skills: false

@@ -5,14 +5,14 @@ import { axe } from 'vitest-axe'
 
 import { DataTable } from './data-table'
 
-import type { ColumnDef } from '@tanstack/react-table'
+import type { DataTableColumnDef } from './data-table'
 
 interface Person {
   name: string
   age: number
 }
 
-const columns: ColumnDef<Person>[] = [
+const columns: DataTableColumnDef<Person>[] = [
   { accessorKey: 'name', header: 'Name' },
   { accessorKey: 'age', header: 'Age' },
 ]

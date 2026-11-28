@@ -10,9 +10,10 @@ import type { MessageDictionary } from './types'
 const readMessage = (messages: MessageDictionary, key: string): string | undefined => {
   const value = key
     .split('.')
-    .reduce<
-      MessageDictionary | string | undefined
-    >((current, segment) => (typeof current === 'object' ? current[segment] : undefined), messages)
+    .reduce<MessageDictionary | string | undefined>(
+      (current, segment) => (typeof current === 'object' ? current[segment] : undefined),
+      messages,
+    )
 
   return typeof value === 'string' ? value : undefined
 }

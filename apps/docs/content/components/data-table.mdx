@@ -25,14 +25,14 @@ pnpm dlx @stalk-ui/cli add @stalk-ui/data-table
 
 ## Props
 
-| Prop               | Type                         | Required | Default | Description                                                    |
-| ------------------ | ---------------------------- | -------- | ------- | -------------------------------------------------------------- |
-| `columns`          | `ColumnDef<TData, TValue>[]` | Yes      | -       | -                                                              |
-| `data`             | `TData[]`                    | Yes      | -       | -                                                              |
-| `emptyMessage`     | `string`                     | No       | -       | Message shown when there are no rows.                          |
-| `pageSize`         | `number`                     | No       | -       | Rows per page; ignored when \`enablePagination\` is false.     |
-| `enablePagination` | `boolean`                    | No       | -       | Render the Previous/Next pagination footer (default \`true\`). |
-| `className`        | `string`                     | No       | -       | -                                                              |
+| Prop               | Type                          | Required | Default | Description                                                    |
+| ------------------ | ----------------------------- | -------- | ------- | -------------------------------------------------------------- |
+| `columns`          | `DataTableColumnDef<TData>[]` | Yes      | -       | -                                                              |
+| `data`             | `TData[]`                     | Yes      | -       | -                                                              |
+| `emptyMessage`     | `string`                      | No       | -       | Message shown when there are no rows.                          |
+| `pageSize`         | `number`                      | No       | -       | Rows per page; ignored when \`enablePagination\` is false.     |
+| `enablePagination` | `boolean`                     | No       | -       | Render the Previous/Next pagination footer (default \`true\`). |
+| `className`        | `string`                      | No       | -       | -                                                              |
 
 ## Variants
 

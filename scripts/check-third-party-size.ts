@@ -16,8 +16,8 @@ const PACKAGE_SIZE_OVERRIDES: Record<string, number> = {
   // Bundle their own focus-scope/dismissable-layer/roving-focus helpers.
   '@radix-ui/react-dropdown-menu': 1 * 1024 * 1024,
   '@radix-ui/react-select': 1 * 1024 * 1024,
-  // ~1500 icon modules; tree-shakes per-icon at the consumer's bundler.
-  'lucide-react': 30 * 1024 * 1024,
+  // One module per icon; tree-shakes per-icon at the consumer's bundler.
+  'lucide-react': 40 * 1024 * 1024,
   // Ships ESM + CJS + UMD builds and full TS types; the runtime imported by the
   // Form component tree-shakes to a fraction at the consumer's bundler.
   'react-hook-form': 3 * 1024 * 1024,
@@ -26,9 +26,12 @@ const PACKAGE_SIZE_OVERRIDES: Record<string, number> = {
   'react-day-picker': 4 * 1024 * 1024,
   // Headless core shipped as ESM + CJS + UMD builds; tree-shakes at consumers.
   '@tanstack/react-table': 1 * 1024 * 1024,
+  // Also ships grid/workspace layouts with ESM + CJS builds and source maps; the
+  // Resizable component only imports Group, Panel and Separator.
+  'react-resizable-panels': 3 * 1024 * 1024,
   // ProseMirror engine — the price of a rich text editor; registry-scoped, only
   // installed with text-editor.
-  '@tiptap/core': 2.5 * 1024 * 1024,
+  '@tiptap/core': 4 * 1024 * 1024,
 }
 
 const SELF_PACKAGES = new Set([

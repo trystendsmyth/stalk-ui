@@ -172,19 +172,19 @@
     },
     "data-table": {
       "path": "/r/data-table.json",
-      "sha256": "f95520889340cf3eb3e1048924ff7fac878c9aa4e3b0d137e87fc3b076e62aa7"
+      "sha256": "722113668bf2da8935c28ac2a4c6268a589b97f135cb8df055e7b320ab51fd80"
     },
     "shadcn/data-table": {
       "path": "/r/shadcn/data-table.json",
-      "sha256": "046cfd1a9c9dede94be83ee75eeb584bc160401af18d60929479d1feb7340815"
+      "sha256": "b83e77d2ca2f68726846eb843d9ea3526a6d440e61a3b7fb744dc1718f07fcc3"
     },
     "data-table-advanced": {
       "path": "/r/data-table-advanced.json",
-      "sha256": "d3466d062300a34d980f8bd0c62144f07ffbfe8165f434ef75b7900952eafa55"
+      "sha256": "b0cd1fa2eed606cba6ad16ac1ce2beabb4e5529dcf7e841884aa5e518cec8e1a"
     },
     "shadcn/data-table-advanced": {
       "path": "/r/shadcn/data-table-advanced.json",
-      "sha256": "2c214dbcb988e93a1c4ee997a5e9bd3f870b476c7c8d58227679de10e6847587"
+      "sha256": "9ae6d4c93cb595e6550aa5bf12d40bb22e3aa9329dfb71dc64fa655afdb1c155"
     },
     "date-picker": {
       "path": "/r/date-picker.json",
@@ -380,11 +380,11 @@
     },
     "resizable": {
       "path": "/r/resizable.json",
-      "sha256": "d7c3f1e528ad4efe2feef25382083f7ccbce2693105a371d3b5c19f0aaa8bb94"
+      "sha256": "b816259a6ffff88b4a5e23bbd6e4897db27a6830309f734b7133166f8e06fc0f"
     },
     "shadcn/resizable": {
       "path": "/r/shadcn/resizable.json",
-      "sha256": "bdcaf6f9e6a41563170ef46af99980d62fc1797eefaeb0863252d4b0c64b0183"
+      "sha256": "b8994f87bb4bc7ae3cc637bc42ff24898e948675f513ced8bd72947bf441e642"
     },
     "scroll-area": {
       "path": "/r/scroll-area.json",

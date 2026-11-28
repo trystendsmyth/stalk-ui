@@ -82,7 +82,7 @@ export default tseslint.config(
           'newlines-between': 'always',
         },
       ],
-      'unicorn/filename-case': ['error', { case: 'kebabCase' }],
+      'unicorn/filename-case': ['error', { case: 'kebabCase', ignore: [/^__tests__$/] }],
       'unicorn/prevent-abbreviations': 'off',
     },
     settings: {
@@ -110,6 +110,13 @@ export default tseslint.config(
     files: ['**/*.test.{ts,tsx}', '**/*.stories.{ts,tsx}'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'off',
+    },
+  },
+  {
+    // Keys like `bold` and `link` resolve to deprecated String methods via MessageValue's string member.
+    files: ['packages/i18n/src/locales/*.ts'],
+    rules: {
+      '@typescript-eslint/no-deprecated': 'off',
     },
   },
   {

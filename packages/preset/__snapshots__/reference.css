@@ -5070,11 +5070,11 @@
       transition-duration: var(--durations-fast);
 }
 
-    .stalk-resizable__handle[data-resize-handle-state="drag"] {
+    .stalk-resizable__handle[data-separator="active"],.stalk-resizable__handle[data-resize-handle-state="drag"] {
       background-color: var(--colors-accent-solid);
 }
 
-    .stalk-resizable__handle[data-panel-group-direction="vertical"] {
+    .stalk-resizable__handle[aria-orientation="horizontal"],.stalk-resizable__handle[data-panel-group-direction="vertical"] {
       block-size: var(--sizes-px);
       inline-size: var(--sizes-full);
 }
@@ -5105,7 +5105,7 @@
       color: var(--colors-fg-muted);
 }
 
-    [data-panel-group-direction="vertical"] .stalk-resizable__handleGrip {
+    [aria-orientation="horizontal"] .stalk-resizable__handleGrip,[data-panel-group-direction="vertical"] .stalk-resizable__handleGrip {
       transform: rotate(90deg);
 }
 

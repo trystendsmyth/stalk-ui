@@ -1,21 +1,21 @@
 [
   {
     "name": "@stalk-ui/preset",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/preset/dist/index.js",
     "limit": "36 KB",
     "webpack": false
   },
   {
     "name": "@stalk-ui/i18n (main entry - provider + Intl wrappers)",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/i18n/dist/index.js",
     "limit": "4 KB",
     "webpack": false
   },
   {
     "name": "@stalk-ui/i18n/locales/en (single locale)",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/i18n/dist/locales/en.js",
     "limit": "2 KB",
     "webpack": false
@@ -28,189 +28,189 @@
   },
   {
     "name": "@stalk-ui/cli",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/cli/dist/bin.js",
     "limit": "40 KB",
     "webpack": false
   },
   {
     "name": "component: badge",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/badge.js",
     "limit": "1.5 KB",
     "webpack": false
   },
   {
     "name": "component: button",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/button.js",
     "limit": "3 KB",
     "webpack": false
   },
   {
     "name": "component: calendar",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/calendar.js",
     "limit": "6 KB",
     "webpack": false
   },
   {
     "name": "component: checkbox",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/checkbox.js",
     "limit": "3.5 KB",
     "webpack": false
   },
   {
     "name": "component: combobox",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/combobox.js",
     "limit": "4 KB",
     "webpack": false
   },
   {
     "name": "component: command",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/command.js",
     "limit": "4 KB",
     "webpack": false
   },
   {
     "name": "component: data-list",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/data-list.js",
     "limit": "2 KB",
     "webpack": false
   },
   {
     "name": "component: data-table",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/data-table.js",
     "limit": "4 KB",
     "webpack": false
   },
   {
     "name": "component: date-picker",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/date-picker.js",
     "limit": "4.5 KB",
     "webpack": false
   },
   {
     "name": "component: datetime-input",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/datetime-input.js",
     "limit": "3 KB",
     "webpack": false
   },
   {
     "name": "component: dialog",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/dialog.js",
     "limit": "4 KB",
     "webpack": false
   },
   {
     "name": "component: dropdown-menu",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/dropdown-menu.js",
     "limit": "6 KB",
     "webpack": false
   },
   {
     "name": "component: form",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/form.js",
     "limit": "3 KB",
     "webpack": false
   },
   {
     "name": "component: input",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/input.js",
     "limit": "1.5 KB",
     "webpack": false
   },
   {
     "name": "component: label",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/label.js",
     "limit": "1.5 KB",
     "webpack": false
   },
   {
     "name": "component: otp-input",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/otp-input.js",
     "limit": "3 KB",
     "webpack": false
   },
   {
     "name": "component: phone-input",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/phone-input.js",
     "limit": "3 KB",
     "webpack": false
   },
   {
     "name": "component: popover",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/popover.js",
     "limit": "3 KB",
     "webpack": false
   },
   {
     "name": "component: qr-code",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/qr-code.js",
     "limit": "2 KB",
     "webpack": false
   },
   {
     "name": "component: radio",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/radio.js",
     "limit": "2 KB",
     "webpack": false
   },
   {
     "name": "component: select",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/select.js",
     "limit": "5 KB",
     "webpack": false
   },
   {
     "name": "component: sparkline",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/sparkline.js",
     "limit": "2 KB",
     "webpack": false
   },
   {
     "name": "component: switch",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/switch.js",
     "limit": "2 KB",
     "webpack": false
   },
   {
     "name": "component: textarea",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/textarea.js",
     "limit": "1.5 KB",
     "webpack": false
   },
   {
     "name": "component: time-picker",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/time-picker.js",
     "limit": "3 KB",
     "webpack": false
   },
   {
     "name": "component: tooltip",
-    "disablePlugins": ["@size-limit/esbuild", "@size-limit/webpack"],
+    "disablePlugins": ["@size-limit/rolldown", "@size-limit/webpack"],
     "path": "packages/components/dist/tooltip.js",
     "limit": "2.5 KB",
     "webpack": false
