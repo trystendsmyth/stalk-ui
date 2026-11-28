@@ -264,6 +264,8 @@ const runNextFixture = async (tempDirectory: string, env: TestEnvironment) => {
       'next',
       'react',
       'react-dom',
+      'typescript@^5',
+      '@types/node@^24',
       '@types/react',
       '@types/react-dom',
       '@stalk-ui/cli',
