@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 import { note } from '@clack/prompts'
 
-import { defaultConfig } from './constants'
+import { defaultConfig, pandaVersion } from './constants'
 import { CliError } from './errors'
 import { backupFile, pathExists, readTextIfExists, toProjectPath, writeText } from './fs'
 import {
@@ -155,7 +155,7 @@ export const initCommand = async (options: InitOptions) => {
 
   await installPackages(
     context.packageManager,
-    ['@pandacss/dev', '@stalk-ui/preset', '@stalk-ui/i18n'],
+    [`@pandacss/dev@${pandaVersion}`, '@stalk-ui/preset', '@stalk-ui/i18n'],
     options,
   )
   await runPandaCodegen(context.packageManager, options)

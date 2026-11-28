@@ -13,6 +13,7 @@ import {
   themeCommand,
   upgradeCommand,
 } from '../src/commands'
+import { pandaVersion } from '../src/constants'
 import { sha256 } from '../src/lock'
 
 interface Fixture {
@@ -264,10 +265,21 @@ describe('CLI command golden files', () => {
           "[dry-run] add .stalk-ui-backup/ to $ROOT/.gitignore",
           "[dry-run] write $ROOT/panda.config.ts",
           "[dry-run] write $ROOT/stalk.config.json",
-          "[dry-run] pnpm add @pandacss/dev @stalk-ui/preset @stalk-ui/i18n",
+          "[dry-run] pnpm add @pandacss/dev@1.9.1 @stalk-ui/preset @stalk-ui/i18n",
         ]
       `)
     })
+  })
+
+  test('init installs the PandaCSS version the preset peers on', async () => {
+    const repoRoot = join(import.meta.dirname, '../../..')
+    const presetPackage = JSON.parse(
+      await readFile(join(repoRoot, 'packages/preset/package.json'), 'utf8'),
+    ) as { peerDependencies: Record<string, string> }
+    const workspace = await readFile(join(repoRoot, 'pnpm-workspace.yaml'), 'utf8')
+    const catalogVersion = /^ {2}'@pandacss\/dev': (\S+)$/m.exec(workspace)?.[1]
+    const peer = presetPackage.peerDependencies['@pandacss/dev']
+    expect(pandaVersion).toBe(peer === 'catalog:' ? catalogVersion : peer)
   })
 
   test('add reports expected dry-run writes from a registry manifest', async () => {
