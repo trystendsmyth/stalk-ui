@@ -169,7 +169,7 @@ test('draggable content moves with a header drag and snaps back near home', asyn
   fireEvent.pointerDown(header, { button: 0, pointerId: 1, clientX: 100, clientY: 100 })
   fireEvent.pointerMove(header, { pointerId: 1, clientX: 180, clientY: 140 })
   fireEvent.pointerUp(header, { pointerId: 1 })
-  expect(content.style.transform).toBe('translate3d(80px, 40px, 0)')
+  expect(content.style.transform).toBe('translate3d(80px, 40px, 0px)')
 
   fireEvent.pointerDown(header, { button: 0, pointerId: 1, clientX: 100, clientY: 100 })
   fireEvent.pointerMove(header, { pointerId: 1, clientX: 30, clientY: 65 })

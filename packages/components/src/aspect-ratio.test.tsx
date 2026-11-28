@@ -5,6 +5,10 @@ import { axe } from 'vitest-axe'
 
 import { AspectRatio } from './aspect-ratio'
 
+// jsdom serializes `aspect-ratio` as `<number> / 1`, with the number rounded.
+const ratioOf = (element: HTMLElement | null) =>
+  Number.parseFloat(element?.style.aspectRatio.split('/')[0] ?? '')
+
 test('applies the requested ratio as the CSS aspect-ratio', () => {
   const { container } = render(
     <AspectRatio data-testid="ar" ratio={16 / 9}>
@@ -12,8 +16,7 @@ test('applies the requested ratio as the CSS aspect-ratio', () => {
     </AspectRatio>,
   )
   const element = container.querySelector<HTMLDivElement>('[data-testid="ar"]')
-  // jsdom normalizes the `aspect-ratio` shorthand to `<number> / 1`.
-  expect(element?.style.aspectRatio).toBe(`${String(16 / 9)} / 1`)
+  expect(ratioOf(element)).toBeCloseTo(16 / 9, 4)
 })
 
 test('defaults to a square ratio', () => {
@@ -30,7 +33,7 @@ test('renders the child element directly when asChild is set', () => {
   )
   const element = container.querySelector<HTMLElement>('[data-testid="ar"]')
   expect(element?.tagName).toBe('SECTION')
-  expect(element?.style.aspectRatio).toBe(`${String(4 / 3)} / 1`)
+  expect(ratioOf(element)).toBeCloseTo(4 / 3, 4)
 })
 
 test('renders without axe violations', async () => {
