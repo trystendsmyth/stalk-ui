@@ -1,9 +1,8 @@
 import { Badge } from './badge'
 import { DataTable } from './data-table'
 
-import type { DataTableProps } from './data-table'
+import type { DataTableColumnDef, DataTableProps } from './data-table'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import type { ColumnDef } from '@tanstack/react-table'
 
 interface Invoice {
   invoice: string
@@ -11,7 +10,7 @@ interface Invoice {
   amount: number
 }
 
-const columns: ColumnDef<Invoice>[] = [
+const columns: DataTableColumnDef<Invoice>[] = [
   { accessorKey: 'invoice', header: 'Invoice' },
   {
     accessorKey: 'status',
@@ -37,7 +36,7 @@ const data: Invoice[] = [
 ]
 
 type InvoiceTableProps = Pick<
-  DataTableProps<Invoice, unknown>,
+  DataTableProps<Invoice>,
   'emptyMessage' | 'enablePagination' | 'pageSize'
 >
 

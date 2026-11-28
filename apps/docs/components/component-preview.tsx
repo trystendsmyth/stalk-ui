@@ -111,8 +111,9 @@ import { useId, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { LiveEditor, LiveError, LivePreview, LiveProvider } from 'react-live'
 
+import type { DataTableColumnDef } from '@stalk-ui/components/data-table'
+import type { DataTableAdvancedColumnDef } from '@stalk-ui/components/data-table-advanced'
 import type { DateRange } from '@stalk-ui/components/date-picker'
-import type { ColumnDef } from '@tanstack/react-table'
 
 // react-live previews render a single JSX expression, so examples that need
 // column/data definitions or a `useForm` instance can't be expressed inline.
@@ -123,21 +124,39 @@ interface DemoInvoice {
   amount: number
 }
 
-const invoiceColumns: ColumnDef<DemoInvoice>[] = [
+const StatusBadge = ({ status }: { status: DemoInvoice['status'] }) => {
+  const tone = status === 'paid' ? 'success' : status === 'overdue' ? 'danger' : 'warning'
+  return <Badge tone={tone}>{status}</Badge>
+}
+
+const formatAmount = (amount: number) => `$${amount.toFixed(2)}`
+
+// Column types are tied to each table's feature set, so each table gets its own.
+const invoiceColumns: DataTableColumnDef<DemoInvoice>[] = [
   { accessorKey: 'invoice', header: 'Invoice' },
   {
     accessorKey: 'status',
     header: 'Status',
-    cell: ({ getValue }) => {
-      const status = getValue<DemoInvoice['status']>()
-      const tone = status === 'paid' ? 'success' : status === 'overdue' ? 'danger' : 'warning'
-      return <Badge tone={tone}>{status}</Badge>
-    },
+    cell: ({ getValue }) => <StatusBadge status={getValue<DemoInvoice['status']>()} />,
   },
   {
     accessorKey: 'amount',
     header: 'Amount',
-    cell: ({ getValue }) => `$${getValue<number>().toFixed(2)}`,
+    cell: ({ getValue }) => formatAmount(getValue<number>()),
+  },
+]
+
+const memberColumns: DataTableAdvancedColumnDef<DemoInvoice>[] = [
+  { accessorKey: 'invoice', header: 'Invoice' },
+  {
+    accessorKey: 'status',
+    header: 'Status',
+    cell: ({ getValue }) => <StatusBadge status={getValue<DemoInvoice['status']>()} />,
+  },
+  {
+    accessorKey: 'amount',
+    header: 'Amount',
+    cell: ({ getValue }) => formatAmount(getValue<number>()),
   },
 ]
 
@@ -152,9 +171,9 @@ const InvoiceTable = () => <DataTable columns={invoiceColumns} data={invoiceData
 
 const MembersTable = () => (
   <DataTableAdvanced
-    columns={invoiceColumns}
+    columns={memberColumns}
     data={invoiceData}
-    columnPinning={{ left: ['invoice'] }}
+    columnPinning={{ start: ['invoice'] }}
     renderSubRow={(row) => (
       <div style={{ color: 'var(--colors-fg-muted)', padding: '0.5rem 0' }}>
         {row.invoice} — {row.status}, billed {row.amount}.

@@ -24,7 +24,7 @@
     "@stalk-ui/components": "workspace:*",
     "@stalk-ui/i18n": "workspace:*",
     "@stalk-ui/preset": "workspace:*",
-    "@tanstack/react-table": "^8.21.3",
+    "@tanstack/react-table": "^9.3.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "fumadocs-core": "^16.19.7",

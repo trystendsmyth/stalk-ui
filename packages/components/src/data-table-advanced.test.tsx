@@ -6,7 +6,7 @@ import { axe } from 'vitest-axe'
 import { DataTableAdvanced } from './data-table-advanced'
 import { installVirtualLayoutMocks } from './test/virtual-layout'
 
-import type { ColumnDef } from '@tanstack/react-table'
+import type { DataTableAdvancedColumnDef } from './data-table-advanced'
 
 interface Row {
   name: string
@@ -18,7 +18,7 @@ const data: Row[] = [
   { name: 'Linus', role: 'Maintainer' },
 ]
 
-const columns: ColumnDef<Row>[] = [
+const columns: DataTableAdvancedColumnDef<Row>[] = [
   { accessorKey: 'name', header: 'Name' },
   { accessorKey: 'role', header: 'Role' },
 ]
@@ -57,7 +57,7 @@ test('expands a detail panel when renderSubRow is provided', async () => {
 })
 
 test('freezes a pinned column via data-pinned', () => {
-  render(<DataTableAdvanced columns={columns} data={data} columnPinning={{ left: ['name'] }} />)
+  render(<DataTableAdvanced columns={columns} data={data} columnPinning={{ start: ['name'] }} />)
 
   expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveAttribute('data-pinned', 'start')
   expect(screen.getByRole('cell', { name: 'Ada' })).toHaveAttribute('data-pinned', 'start')

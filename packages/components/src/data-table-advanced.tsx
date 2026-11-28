@@ -1,11 +1,23 @@
 'use client'
 
 import {
+  columnPinningFeature,
+  columnResizingFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  createPaginatedRowModel,
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_alphanumericCaseSensitive,
+  sortFn_basic,
+  sortFn_datetime,
+  sortFn_text,
+  sortFn_textCaseSensitive,
+  tableFeatures,
+  useTable,
 } from '@tanstack/react-table'
 import { useVirtualizer } from '@tanstack/react-virtual'
 import { ChevronDown, ChevronRight, ChevronsUpDown, ChevronUp } from 'lucide-react'
@@ -18,28 +30,60 @@ import { DropdownMenu } from './dropdown-menu'
 import { Table } from './table'
 
 import type {
+  CellData,
   Column,
   ColumnDef,
   ColumnPinningState,
+  ColumnVisibilityState,
+  ReactTable,
   Row,
+  RowData,
   SortingState,
-  Table as TanStackTable,
-  VisibilityState,
 } from '@tanstack/react-table'
 import type { ReactNode } from 'react'
 
 const styles = /* @__PURE__ */ dataTableRecipe()
 
+/** TanStack Table features registered by `useDataTable` / `DataTableAdvanced`. */
+export const dataTableAdvancedFeatures = tableFeatures({
+  rowSortingFeature,
+  rowPaginationFeature,
+  columnVisibilityFeature,
+  columnPinningFeature,
+  columnSizingFeature,
+  columnResizingFeature,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  // Every built-in, so string `sortFn` names in column defs keep resolving.
+  sortFns: {
+    alphanumeric: sortFn_alphanumeric,
+    alphanumericCaseSensitive: sortFn_alphanumericCaseSensitive,
+    basic: sortFn_basic,
+    datetime: sortFn_datetime,
+    text: sortFn_text,
+    textCaseSensitive: sortFn_textCaseSensitive,
+  },
+})
+
+export type DataTableAdvancedFeatures = typeof dataTableAdvancedFeatures
+
+export type DataTableAdvancedColumnDef<
+  TData extends RowData,
+  TValue extends CellData = CellData,
+> = ColumnDef<DataTableAdvancedFeatures, TData, TValue>
+
+type AdvancedColumn<TData extends RowData> = Column<DataTableAdvancedFeatures, TData>
+
 /** `data-pinned` props for a column — empty when the column isn't frozen. */
-const pinnedProps = <TData,>(column: Column<TData>): { 'data-pinned'?: 'start' | 'end' } => {
+const pinnedProps = <TData extends RowData>(
+  column: AdvancedColumn<TData>,
+): { 'data-pinned'?: 'start' | 'end' } => {
   const pinned = column.getIsPinned()
-  if (pinned === 'left') return { 'data-pinned': 'start' }
-  if (pinned === 'right') return { 'data-pinned': 'end' }
-  return {}
+  return pinned === false ? {} : { 'data-pinned': pinned }
 }
 
-export interface UseDataTableOptions<TData> {
-  columns: ColumnDef<TData>[]
+export interface UseDataTableOptions<TData extends RowData> {
+  columns: DataTableAdvancedColumnDef<TData>[]
   data: TData[]
   /** Rows per page; ignored when `enablePagination` is false. */
   pageSize?: number
@@ -47,18 +91,18 @@ export interface UseDataTableOptions<TData> {
   enablePagination?: boolean
   /** Allow column sorting (default `true`). */
   enableSorting?: boolean
-  /** Initial frozen columns, e.g. `{ left: ['name'], right: ['actions'] }`. */
-  columnPinning?: ColumnPinningState
+  /** Initial frozen columns, e.g. `{ start: ['name'], end: ['actions'] }`. */
+  columnPinning?: Partial<ColumnPinningState>
   /** Allow pointer column resizing (default `false`). */
   enableColumnResizing?: boolean
   /** Stable row id; defaults to TanStack's index-based id. */
   getRowId?: (row: TData, index: number) => string
 }
 
-export interface UseDataTableResult<TData> {
-  table: TanStackTable<TData>
+export interface UseDataTableResult<TData extends RowData> {
+  table: ReactTable<DataTableAdvancedFeatures, TData>
   /** Spread onto `Table.Head` / `Table.Cell` to freeze a pinned column (WS-1 recipe). */
-  getPinnedProps: (column: Column<TData>) => { 'data-pinned'?: 'start' | 'end' }
+  getPinnedProps: (column: AdvancedColumn<TData>) => { 'data-pinned'?: 'start' | 'end' }
   /** Detail-panel expansion (independent of TanStack sub-rows). */
   expansion: {
     isExpanded: (rowId: string) => boolean
@@ -72,7 +116,7 @@ export interface UseDataTableResult<TData> {
  * detail-panel expansion. Compose it with `Table.*` for full layout control, or
  * use the batteries-included `DataTableAdvanced` below.
  */
-export function useDataTable<TData>({
+export function useDataTable<TData extends RowData>({
   columns,
   data,
   pageSize = 10,
@@ -83,23 +127,24 @@ export function useDataTable<TData>({
   getRowId,
 }: UseDataTableOptions<TData>): UseDataTableResult<TData> {
   const [sorting, setSorting] = useState<SortingState>([])
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+  const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({})
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
 
-  const table = useReactTable<TData>({
+  const table = useTable({
+    features: dataTableAdvancedFeatures,
     columns,
     data,
     state: { columnVisibility, sorting },
     enableSorting,
     onSortingChange: setSorting,
     onColumnVisibilityChange: setColumnVisibility,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
     initialState: {
-      pagination: { pageSize },
-      ...(columnPinning ? { columnPinning } : {}),
+      pagination: { pageIndex: 0, pageSize },
+      ...(columnPinning
+        ? { columnPinning: { start: columnPinning.start ?? [], end: columnPinning.end ?? [] } }
+        : {}),
     },
-    ...(enablePagination ? { getPaginationRowModel: getPaginationRowModel() } : {}),
+    manualPagination: !enablePagination,
     ...(enableColumnResizing ? { columnResizeMode: 'onChange' as const } : {}),
     enableColumnResizing,
     ...(getRowId ? { getRowId } : {}),
@@ -118,14 +163,16 @@ export function useDataTable<TData>({
 }
 
 /** Column label for menus/exports: the string header when there is one, else the id. */
-const columnLabel = <TData,>(column: Column<TData>): string =>
+const columnLabel = <TData extends RowData>(column: AdvancedColumn<TData>): string =>
   typeof column.columnDef.header === 'string' ? column.columnDef.header : column.id
 
 /**
  * Serialize the table's current view (visible accessor columns x sorted rows
  * across every page) to CSV. Exported for reuse and tests.
  */
-export const tableToCsv = <TData,>(table: TanStackTable<TData>): string => {
+export const tableToCsv = <TData extends RowData>(
+  table: ReactTable<DataTableAdvancedFeatures, TData>,
+): string => {
   const columns = table.getVisibleLeafColumns().filter((column) => column.accessorFn !== undefined)
   const escape = (value: unknown) => {
     const text =
@@ -142,7 +189,7 @@ export const tableToCsv = <TData,>(table: TanStackTable<TData>): string => {
   }
 
   const lines = [columns.map((column) => escape(columnLabel(column))).join(',')]
-  for (const row of table.getPrePaginationRowModel().rows) {
+  for (const row of table.getPrePaginatedRowModel().rows) {
     lines.push(columns.map((column) => escape(row.getValue(column.id))).join(','))
   }
   return lines.join('\n')
@@ -158,7 +205,7 @@ const downloadCsv = (csv: string, fileName: string) => {
   URL.revokeObjectURL(url)
 }
 
-export interface DataTableAdvancedProps<TData> extends UseDataTableOptions<TData> {
+export interface DataTableAdvancedProps<TData extends RowData> extends UseDataTableOptions<TData> {
   /** Message shown when there are no rows. */
   emptyMessage?: string
   /** Keep the header pinned while the body scrolls (pairs with `maxHeight`). */
@@ -191,7 +238,7 @@ export interface DataTableAdvancedProps<TData> extends UseDataTableOptions<TData
   className?: string
 }
 
-export function DataTableAdvanced<TData>({
+export function DataTableAdvanced<TData extends RowData>({
   emptyMessage = 'No results.',
   stickyHeader = false,
   maxHeight,
@@ -231,7 +278,7 @@ export function DataTableAdvanced<TData>({
   // A scroll region is mandatory for windowing; fall back to a sensible height.
   const effectiveMaxHeight = enableVirtualization && maxHeight === undefined ? 400 : maxHeight
 
-  const renderExpandToggle = (row: Row<TData>) => (
+  const renderExpandToggle = (row: Row<DataTableAdvancedFeatures, TData>) => (
     <Table.Cell>
       <Button
         size="sm"
@@ -387,7 +434,7 @@ export function DataTableAdvanced<TData>({
       {!enableVirtualization && options.enablePagination !== false && table.getPageCount() > 1 ? (
         <div className={styles.pagination}>
           <span className={styles.pageInfo}>
-            Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
+            Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
           </span>
           <Button
             size="sm"
@@ -415,13 +462,13 @@ export function DataTableAdvanced<TData>({
   )
 }
 
-interface VirtualizedRowsProps<TData> {
-  table: TanStackTable<TData>
+interface VirtualizedRowsProps<TData extends RowData> {
+  table: ReactTable<DataTableAdvancedFeatures, TData>
   scrollElement: HTMLElement | null
   colSpan: number
   estimateRowHeight: number
   overscan: number
-  getPinnedProps: (column: Column<TData>) => { 'data-pinned'?: 'start' | 'end' }
+  getPinnedProps: (column: AdvancedColumn<TData>) => { 'data-pinned'?: 'start' | 'end' }
 }
 
 /**
@@ -430,7 +477,7 @@ interface VirtualizedRowsProps<TData> {
  * scrollbar and sticky header/pinned columns stay correct. The `useVirtualizer`
  * call lives here (not in the parent) so it only runs when virtualization is on.
  */
-function VirtualizedRows<TData>({
+function VirtualizedRows<TData extends RowData>({
   table,
   scrollElement,
   colSpan,
@@ -464,12 +511,7 @@ function VirtualizedRows<TData>({
         const row = rows[virtualRow.index]
         if (row === undefined) return null
         return (
-          <Table.Row
-            key={row.id}
-            ref={virtualizer.measureElement}
-            data-index={virtualRow.index}
-            data-state={row.getIsSelected() ? 'selected' : undefined}
-          >
+          <Table.Row key={row.id} ref={virtualizer.measureElement} data-index={virtualRow.index}>
             {row.getVisibleCells().map((cell) => (
               <Table.Cell key={cell.id} {...getPinnedProps(cell.column)}>
                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -487,16 +529,16 @@ function VirtualizedRows<TData>({
   )
 }
 
-interface ExpandableRowsProps<TData> {
-  row: Row<TData>
+interface ExpandableRowsProps<TData extends RowData> {
+  row: Row<DataTableAdvancedFeatures, TData>
   colSpan: number
-  getPinnedProps: (column: Column<TData>) => { 'data-pinned'?: 'start' | 'end' }
+  getPinnedProps: (column: AdvancedColumn<TData>) => { 'data-pinned'?: 'start' | 'end' }
   renderSubRow: ((row: TData) => ReactNode) | undefined
   expandToggle: ReactNode
   isExpanded: boolean
 }
 
-function ExpandableRows<TData>({
+function ExpandableRows<TData extends RowData>({
   row,
   colSpan,
   getPinnedProps,
@@ -506,7 +548,7 @@ function ExpandableRows<TData>({
 }: ExpandableRowsProps<TData>) {
   return (
     <>
-      <Table.Row data-state={row.getIsSelected() ? 'selected' : undefined}>
+      <Table.Row>
         {expandToggle}
         {row.getVisibleCells().map((cell) => (
           <Table.Cell key={cell.id} {...getPinnedProps(cell.column)}>
