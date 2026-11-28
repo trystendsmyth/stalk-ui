@@ -8,10 +8,10 @@ const meta: Meta<typeof ResizableRoot> = {
   title: 'Components/Layout/Resizable',
   component: ResizableRoot,
   tags: ['autodocs', 'stable'],
-  // Render-based stories demo each direction; the controls would not drive them.
+  // Render-based stories demo each orientation; the controls would not drive them.
   parameters: { controls: { disable: true } },
   args: {
-    direction: 'horizontal',
+    orientation: 'horizontal',
   },
 }
 
@@ -36,12 +36,12 @@ const Pane = ({ label }: { label: string }) => (
 export const Horizontal: Story = {
   render: () => (
     <Box border="default" h="200px" overflow="hidden" rounded="md" w="420px">
-      <Resizable direction="horizontal">
-        <Resizable.Panel defaultSize={50}>
+      <Resizable orientation="horizontal">
+        <Resizable.Panel defaultSize="50%">
           <Pane label="One" />
         </Resizable.Panel>
         <Resizable.Handle withHandle />
-        <Resizable.Panel defaultSize={50}>
+        <Resizable.Panel defaultSize="50%">
           <Pane label="Two" />
         </Resizable.Panel>
       </Resizable>
@@ -53,12 +53,12 @@ export const Vertical: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <Box border="default" h="260px" overflow="hidden" rounded="md" w="320px">
-      <Resizable direction="vertical">
-        <Resizable.Panel defaultSize={60}>
+      <Resizable orientation="vertical">
+        <Resizable.Panel defaultSize="60%">
           <Pane label="Top" />
         </Resizable.Panel>
         <Resizable.Handle withHandle />
-        <Resizable.Panel defaultSize={40}>
+        <Resizable.Panel defaultSize="40%">
           <Pane label="Bottom" />
         </Resizable.Panel>
       </Resizable>

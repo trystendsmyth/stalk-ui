@@ -380,11 +380,11 @@
     },
     "resizable": {
       "path": "/r/resizable.json",
-      "sha256": "d7c3f1e528ad4efe2feef25382083f7ccbce2693105a371d3b5c19f0aaa8bb94"
+      "sha256": "b816259a6ffff88b4a5e23bbd6e4897db27a6830309f734b7133166f8e06fc0f"
     },
     "shadcn/resizable": {
       "path": "/r/shadcn/resizable.json",
-      "sha256": "bdcaf6f9e6a41563170ef46af99980d62fc1797eefaeb0863252d4b0c64b0183"
+      "sha256": "b8994f87bb4bc7ae3cc637bc42ff24898e948675f513ced8bd72947bf441e642"
     },
     "scroll-area": {
       "path": "/r/scroll-area.json",

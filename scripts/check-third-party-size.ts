@@ -26,6 +26,9 @@ const PACKAGE_SIZE_OVERRIDES: Record<string, number> = {
   'react-day-picker': 4 * 1024 * 1024,
   // Headless core shipped as ESM + CJS + UMD builds; tree-shakes at consumers.
   '@tanstack/react-table': 1 * 1024 * 1024,
+  // Also ships grid/workspace layouts with ESM + CJS builds and source maps; the
+  // Resizable component only imports Group, Panel and Separator.
+  'react-resizable-panels': 3 * 1024 * 1024,
   // ProseMirror engine — the price of a rich text editor; registry-scoped, only
   // installed with text-editor.
   '@tiptap/core': 4 * 1024 * 1024,

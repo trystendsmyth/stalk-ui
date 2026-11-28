@@ -1,5 +1,5 @@
 import { GripVertical } from 'lucide-react'
-import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
+import { Group, Panel, Separator } from 'react-resizable-panels'
 import { cx } from 'styled-system/css'
 import { resizable as resizableRecipe } from 'styled-system/recipes'
 
@@ -10,13 +10,13 @@ const styles = /* @__PURE__ */ resizableRecipe()
 // react-resizable-panels exposes imperative handles (not DOM refs), so these are
 // plain styled wrappers rather than forwardRef components.
 
-export type ResizableRootProps = ComponentProps<typeof PanelGroup>
+export type ResizableRootProps = ComponentProps<typeof Group>
 
 export const ResizableRoot: FC<ResizableRootProps> = function ResizableRoot({
   className,
   ...props
 }) {
-  return <PanelGroup className={cx(styles.root, className)} {...props} />
+  return <Group className={cx(styles.root, className)} {...props} />
 }
 
 export type ResizablePanelProps = ComponentProps<typeof Panel>
@@ -28,7 +28,7 @@ export const ResizablePanel: FC<ResizablePanelProps> = function ResizablePanel({
   return <Panel className={cx(styles.panel, className)} {...props} />
 }
 
-export interface ResizableHandleProps extends ComponentProps<typeof PanelResizeHandle> {
+export interface ResizableHandleProps extends ComponentProps<typeof Separator> {
   /** Render a visible grip affordance centered on the handle. */
   withHandle?: boolean
 }
@@ -39,13 +39,13 @@ export const ResizableHandle: FC<ResizableHandleProps> = function ResizableHandl
   ...props
 }) {
   return (
-    <PanelResizeHandle className={cx(styles.handle, className)} {...props}>
+    <Separator className={cx(styles.handle, className)} {...props}>
       {withHandle ? (
         <div className={styles.handleGrip}>
           <GripVertical aria-hidden="true" />
         </div>
       ) : null}
-    </PanelResizeHandle>
+    </Separator>
   )
 }
 

@@ -5,12 +5,12 @@ import { axe } from 'vitest-axe'
 import { Resizable } from './resizable'
 
 const Example = () => (
-  <Resizable direction="horizontal" id="group">
-    <Resizable.Panel defaultSize={50} id="left" order={1}>
+  <Resizable id="group" orientation="horizontal">
+    <Resizable.Panel defaultSize="50%" id="left">
       <div>Left</div>
     </Resizable.Panel>
     <Resizable.Handle withHandle />
-    <Resizable.Panel defaultSize={50} id="right" order={2}>
+    <Resizable.Panel defaultSize="50%" id="right">
       <div>Right</div>
     </Resizable.Panel>
   </Resizable>
@@ -42,7 +42,5 @@ test('renders without axe violations', async () => {
 
 test('applies the root recipe class', () => {
   const { container } = render(<Example />)
-  expect(container.querySelector('[data-panel-group]')?.className).toContain(
-    'stalk-resizable__root',
-  )
+  expect(container.querySelector('[data-group]')?.className).toContain('stalk-resizable__root')
 })
