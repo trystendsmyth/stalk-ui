@@ -82,7 +82,7 @@ export default tseslint.config(
           'newlines-between': 'always',
         },
       ],
-      'unicorn/filename-case': ['error', { case: 'kebabCase' }],
+      'unicorn/filename-case': ['error', { case: 'kebabCase', ignore: [/^__tests__$/] }],
       'unicorn/prevent-abbreviations': 'off',
     },
     settings: {
