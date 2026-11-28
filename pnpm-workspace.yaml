@@ -3,6 +3,7 @@ packages:
   - 'apps/*'
 
 allowBuilds:
+  '@tanstack/react-table': false
   esbuild: true
   odiff-bin: true
   puppeteer: false
@@ -82,3 +83,7 @@ minimumReleaseAgeExclude:
   - '@tiptap/starter-kit@3.35.1'
   - postcss@8.5.34
   - react-resizable-panels@4.26.0
+
+permissions:
+  '@tanstack/react-table':
+    skills: false
