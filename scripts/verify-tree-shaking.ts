@@ -249,13 +249,12 @@ const verifyCompoundTreeShake = async () => {
       )
 
       const outputFile = join(tempDirectory, `${spec.file}.bundle.js`)
-      const result = await build({
+      await build({
         bundle: true,
         entryPoints: [fixturePath],
         external: ['react', 'react-dom'],
         format: 'esm',
         legalComments: 'none',
-        metafile: true,
         minify: false,
         outfile: outputFile,
         platform: 'browser',
@@ -285,8 +284,6 @@ const verifyCompoundTreeShake = async () => {
             `— the test fixture is wrong, not the component.`,
         )
       }
-
-      void result.metafile
     }
   } finally {
     await rm(tempDirectory, { force: true, recursive: true })

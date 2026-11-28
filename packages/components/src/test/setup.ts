@@ -37,7 +37,9 @@ if (typeof globalThis.matchMedia !== 'function') {
     matches: false,
     media: query,
     onchange: null,
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- required by MediaQueryList
     addListener: noop,
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- required by MediaQueryList
     removeListener: noop,
     addEventListener: noop,
     removeEventListener: noop,

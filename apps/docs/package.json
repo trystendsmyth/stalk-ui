@@ -19,7 +19,7 @@
     "typecheck": "pnpm run codegen && tsc --noEmit"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.29.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@stalk-ui/cli": "workspace:*",
     "@stalk-ui/components": "workspace:*",
     "@stalk-ui/i18n": "workspace:*",
@@ -31,13 +31,13 @@
     "fumadocs-ui": "^16.10.7",
     "lucide-react": "catalog:",
     "mcp-handler": "^1.1.0",
-    "next": "^16.2.10",
+    "next": "^16.4.6",
     "prism-react-renderer": "^2.4.1",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-hook-form": "^7.81.0",
     "react-live": "^4.1.8",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@pandacss/dev": "catalog:",

@@ -113,6 +113,13 @@ export default tseslint.config(
     },
   },
   {
+    // Keys like `bold` and `link` resolve to deprecated String methods via MessageValue's string member.
+    files: ['packages/i18n/src/locales/*.ts'],
+    rules: {
+      '@typescript-eslint/no-deprecated': 'off',
+    },
+  },
+  {
     files: ['**/*.{js,mjs,cjs}', 'scripts/**/*.ts', '**/scripts/**/*.{js,mjs,cjs,ts}'],
     languageOptions: {
       globals: {

@@ -77,7 +77,7 @@
     "@commitlint/cli": "^21.0.2",
     "@commitlint/config-conventional": "^21.0.2",
     "@eslint/js": "^9",
-    "@next/eslint-plugin-next": "^16.2.9",
+    "@next/eslint-plugin-next": "^16.4.6",
     "@pandacss/dev": "catalog:",
     "@pandacss/preset-base": "1.9.1",
     "@size-limit/file": "^12.1.0",
@@ -92,7 +92,7 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-storybook": "^10.4.3",
+    "eslint-plugin-storybook": "catalog:",
     "eslint-plugin-unicorn": "^64.0.0",
     "globals": "^17.6.0",
     "husky": "^9.1.7",
@@ -100,7 +100,7 @@
     "lost-pixel": "^3.22.0",
     "pa11y-ci": "^4.1.1",
     "playwright-core": "^1.60.0",
-    "prettier": "^3.8.4",
+    "prettier": "^3.10.1",
     "prettier-plugin-packagejson": "^3.0.2",
     "publint": "^0.3.21",
     "puppeteer": "24.43.1",
@@ -113,7 +113,7 @@
     "turbo": "^2.9.16",
     "typescript": "catalog:",
     "typescript-eslint": "^8.61.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "packageManager": "pnpm@11.5.0",
   "engines": {

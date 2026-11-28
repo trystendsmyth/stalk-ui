@@ -1,7 +1,8 @@
 // Test-only layout mocks. JSDOM has no layout engine, so every element measures
 // 0×0 and a virtualizer renders nothing. These give it a viewport (via
-// ResizeObserver) and a per-item size (via getBoundingClientRect) so a realistic,
-// still-windowed subset mounts. Returns a cleanup to restore the originals.
+// clientWidth/clientHeight and ResizeObserver) and a per-item size (via
+// getBoundingClientRect) so a realistic, still-windowed subset mounts. Returns a
+// cleanup to restore the originals.
 
 import { vi } from 'vitest'
 
@@ -31,6 +32,11 @@ export const installVirtualLayoutMocks = ({
     toJSON: () => ({}),
   }))
 
+  const clientWidthSpy = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(300)
+  const clientHeightSpy = vi
+    .spyOn(Element.prototype, 'clientHeight', 'get')
+    .mockReturnValue(viewport)
+
   globalThis.ResizeObserver = class {
     // Arrow fields (rather than methods) keep `callback` in a closure, avoiding a
     // `this`-bound method and satisfying the lint rules.
@@ -54,6 +60,8 @@ export const installVirtualLayoutMocks = ({
 
   return () => {
     rectSpy.mockRestore()
+    clientWidthSpy.mockRestore()
+    clientHeightSpy.mockRestore()
     globalThis.ResizeObserver = originalResizeObserver
   }
 }
