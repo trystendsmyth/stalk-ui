@@ -28,16 +28,14 @@ export const mergeThreeWay = (base: string, local: string, remote: string): Merg
       continue
     }
 
-    if (region.conflict !== undefined) {
-      conflicted = true
-      lines.push(
-        `<<<<<<< ${CONFLICT_LOCAL_LABEL}`,
-        ...region.conflict.a,
-        '=======',
-        ...region.conflict.b,
-        `>>>>>>> ${CONFLICT_REMOTE_LABEL}`,
-      )
-    }
+    conflicted = true
+    lines.push(
+      `<<<<<<< ${CONFLICT_LOCAL_LABEL}`,
+      ...region.conflict.a,
+      '=======',
+      ...region.conflict.b,
+      `>>>>>>> ${CONFLICT_REMOTE_LABEL}`,
+    )
   }
 
   return { conflicted, content: lines.join('\n') }
