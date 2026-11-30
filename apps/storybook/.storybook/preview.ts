@@ -78,7 +78,7 @@ const preview: Preview = {
       current: 'dark',
       dark: darkTheme,
       light: lightTheme,
-      /** Manager chrome only — do not toggle light/dark classes inside the preview iframe (Planera default). */
+      /** Manager chrome only — do not toggle light/dark classes inside the preview iframe. */
       stylePreview: false,
     },
     docs: {

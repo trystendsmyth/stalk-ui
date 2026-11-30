@@ -19,7 +19,7 @@
 
 ### Minor Changes
 
-- [#105](https://github.com/trystendsmyth/stalk-ui/pull/105) [`8b00436`](https://github.com/trystendsmyth/stalk-ui/commit/8b0043612ea1d7e4736d6df2ab2c2289813e5d48) Thanks [@trystendsmyth](https://github.com/trystendsmyth)! - The Aperture feedback release: consumer-integration fixes upstreamed, two roadmap tiers closed, and a rich text editor.
+- [#105](https://github.com/trystendsmyth/stalk-ui/pull/105) [`8b00436`](https://github.com/trystendsmyth/stalk-ui/commit/8b0043612ea1d7e4736d6df2ab2c2289813e5d48) Thanks [@trystendsmyth](https://github.com/trystendsmyth)! - The consumer feedback release: consumer-integration fixes upstreamed, two roadmap tiers closed, and a rich text editor.
 
   **New component — `text-editor`.** A Tiptap v3 compound editor: marks, block types, lists and task lists, alignment, text color and highlight, links, an emoji picker, undo/redo, character count, and a selection bubble toolbar. Zero React re-renders per keystroke, SSR-safe, with a consumer-editable extension set as the tree-shaking boundary. Dependencies are registry-scoped — only `text-editor` consumers install them.
 
