@@ -7,7 +7,7 @@ Stalk UI is a PandaCSS-native component library distributed through `@stalk-ui/c
 
 Tech stack:
 
-- Node 24, pnpm 10, TypeScript 5.x strict mode
+- Node 24, pnpm 12, TypeScript 5.x strict mode
 - React 19
 - PandaCSS 1.9.1, pinned until explicitly approved otherwise
 - Storybook 10.3.x
