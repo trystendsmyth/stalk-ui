@@ -9,7 +9,7 @@ globs:
 ## Token documentation (MDX)
 
 - Author **semantic token docs** as MDX under [apps/storybook/src/](apps/storybook/src/) (not under `packages/components/`) so `@storybook/addon-docs/blocks` and `styled-system/tokens` resolve in the Storybook Vite build.
-- Use `ColorPalette` / `ColorItem` and optional disclosure tables like Planera’s `semantic.mdx` pattern: import `semanticTokens` from the preset source, flatten leaves for reference tables, and use `token('colors…')` for previews.
+- Use `ColorPalette` / `ColorItem` and optional disclosure tables: import `semanticTokens` from the preset source, flatten leaves for reference tables, and use `token('colors…')` for previews.
 - If a CSF file shares the same `title` as an MDX `Meta`, **do not** tag the CSF with `autodocs` (Storybook treats that as a duplicate docs page).
 
 ---
@@ -22,7 +22,7 @@ globs:
 
 ## Globals (toolbar)
 
-- **Preview color mode** and **RTL** use globals `mode` and `direction` in [apps/storybook/.storybook/preview.ts](apps/storybook/.storybook/preview.ts) (same names as Planera). Do not use `theme` for preview mode — that key is reserved by `@storybook/addon-themes` if enabled.
+- **Preview color mode** and **RTL** use globals `mode` and `direction` in [apps/storybook/.storybook/preview.ts](apps/storybook/.storybook/preview.ts). Do not use `theme` for preview mode — that key is reserved by `@storybook/addon-themes` if enabled.
 - **Rainbow Panda theme** uses the `pandaTheme` global (`rainbow` vs `neutral`). Do not duplicate “Rainbow theme” wrapper stories unless documenting theme-specific edge cases.
 
 ## CSF metadata
