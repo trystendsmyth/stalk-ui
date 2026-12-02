@@ -1,6 +1,6 @@
 {
   "name": "@stalk-ui/cli",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "CLI for installing and upgrading Stalk UI components",
   "keywords": [
     "cli",
