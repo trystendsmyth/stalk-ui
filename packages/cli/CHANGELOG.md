@@ -1,5 +1,11 @@
 # @stalk-ui/cli
 
+## 1.5.2
+
+### Patch Changes
+
+- [#137](https://github.com/trystendsmyth/stalk-ui/pull/137) [`143f22a`](https://github.com/trystendsmyth/stalk-ui/commit/143f22a527807eb5c2de58782917bf16b64ca4bb) Thanks [@trystendsmyth](https://github.com/trystendsmyth)! - `stalk-ui init` installs the PandaCSS version `@stalk-ui/preset` requires (1.9.1) instead of the latest release.
+
 ## 1.5.1
 
 ### Patch Changes

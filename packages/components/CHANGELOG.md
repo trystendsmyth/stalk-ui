@@ -1,5 +1,12 @@
 # @stalk-ui/components
 
+## 1.5.2
+
+### Patch Changes
+
+- Updated dependencies [[`143f22a`](https://github.com/trystendsmyth/stalk-ui/commit/143f22a527807eb5c2de58782917bf16b64ca4bb)]:
+  - @stalk-ui/preset@1.5.2
+
 ## 1.5.1
 
 ### Patch Changes
